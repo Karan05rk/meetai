@@ -1,6 +1,5 @@
 "use client";
 
-
 import { useTRPC } from "@/trpc/client";
 import { columns } from "../components/columns";
 import { DataTable } from "@/components/data-table";
