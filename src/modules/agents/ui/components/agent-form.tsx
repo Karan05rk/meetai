@@ -1,8 +1,8 @@
 import { z } from "zod";
 import { toast } from "sonner";
 import { useTRPC } from "@/trpc/client";
-// import { useRouter } from "next/router";
 import { useForm } from "react-hook-form";
+import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -28,7 +28,7 @@ export const AgentForm = ({
     initialValues,
 }: AgentFormProps) => {
     const trpc = useTRPC();
-    // const router = useRouter();
+    const router = useRouter();
     const queryClient = useQueryClient();
 
     const createAgent = useMutation(
@@ -37,20 +37,24 @@ export const AgentForm = ({
                 await queryClient.invalidateQueries(
                     trpc.agents.getMany.queryOptions({}),
                 );
+                await queryClient.invalidateQueries(
+                    trpc.premium.getFreeUsage.queryOptions(),
+                );
 
-                if (initialValues?.id) {
-                    await queryClient.invalidateQueries(
-                        trpc.agents.getOne.queryOptions({ id: initialValues.id }),
-                    );
-                }
+                // if (initialValues?.id) {
+                //     await queryClient.invalidateQueries(
+                //         trpc.agents.getOne.queryOptions({ id: initialValues.id }),
+                //     );
+                // }
 
-                // TODO
                 onSuccess?.();
             },
             onError: (error) => {
                 toast.error(error.message);
 
-                // TODO
+                if (error.data?.code === "FORBIDDEN") {
+                    router.push("/upgrade");
+                }
             },
         }),
     );
@@ -71,8 +75,6 @@ export const AgentForm = ({
             },
             onError: (error) => {
                 toast.error(error.message);
-
-                // TODO
             },
         }),
     );
