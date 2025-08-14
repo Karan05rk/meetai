@@ -14,7 +14,6 @@ import { Button } from "@/components/ui/button";
 import { generateAvatarUri } from "@/lib/avatar";
 
 import "@stream-io/video-react-sdk/dist/css/styles.css";
-import { auth } from "@/lib/auth";
 
 interface Props {
     onJoin: () => void;

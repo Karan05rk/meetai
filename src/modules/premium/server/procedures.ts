@@ -7,7 +7,6 @@ import {
     createTRPCRouter,
     protectedProcedure,
 } from "@/trpc/init";
-import { polar } from "@polar-sh/better-auth";
 
 export const premiumRouter = createTRPCRouter({
     getCurrentSubscription: protectedProcedure.query(async ({ ctx }) => {

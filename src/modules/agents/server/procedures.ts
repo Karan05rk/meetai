@@ -1,8 +1,8 @@
 import z from "zod";
-import { and, count, desc, eq, getTableColumns, like, sql } from "drizzle-orm";
+import { and, count, desc, eq, getTableColumns, like } from "drizzle-orm";
 
 import { db } from "@/db";
-import { agents } from "@/db/schema";
+import { agents, meetings } from "@/db/schema";
 import { TRPCError } from "@trpc/server";
 import { createTRPCRouter, premiumProcedure, protectedProcedure } from "@/trpc/init";
 import { DEFAULT_PAGE, DEFAULT_PAGE_SIZE, MAX_PAGE_SIZE, MIN_PAGE_SIZE } from "@/constants";
@@ -60,9 +60,8 @@ export const agentsRouter = createTRPCRouter({
         .query(async ({ input, ctx }) => {
             const [existingAgent] = await db
                 .select({
-                    //TODO
-                    meetingsCount: sql<number>`5`,
                     ...getTableColumns(agents),
+                    meetingCount: db.$count(meetings, eq(agents.id, meetings.agentId)),
                 })
                 .from(agents)
                 .where(
@@ -95,9 +94,8 @@ export const agentsRouter = createTRPCRouter({
 
             const data = await db
                 .select({
-                    //TODO
-                    meetingsCount: sql<number>`1`,
                     ...getTableColumns(agents),
+                    meetingCount: db.$count(meetings, eq(agents.id, meetings.agentId)),
                 })
                 .from(agents)
                 .where(

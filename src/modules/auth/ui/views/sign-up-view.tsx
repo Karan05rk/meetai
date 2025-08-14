@@ -2,6 +2,7 @@
 
 import { z } from "zod";
 import Link from "next/link";
+import Image from "next/image";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useRouter } from "next/navigation";
@@ -15,7 +16,6 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Alert, AlertTitle } from "@/components/ui/alert";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { on } from "events";
 
 const formSchema = z.object({
     name: z.string().min(1, { message: "Name is required" }),
@@ -227,7 +227,7 @@ export const SignUpView = () => {
                     </Form>
 
                     <div className="bg-radial from-sidebar-accent to-sidebar relative hidden md:flex flex-col gap-y-4 items-center justify-center">
-                        <img src="/logo.svg" alt="Image" className="h-[92px] w-92[px]" />
+                        <Image src="/logo.svg" alt="Meet.AI Logo" width={92} height={92} className="h-[92px] w-[92px]" />
                         <p className="text-2xl text-white font-semibold">
                             Meet.AI
                         </p>

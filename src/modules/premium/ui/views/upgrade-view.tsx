@@ -6,7 +6,6 @@ import { useTRPC } from "@/trpc/client";
 import { authClient } from "@/lib/auth-client";
 import { ErrorState } from "@/components/error-state";
 import { LoadingState } from "@/components/loading-state";
-import { Products } from "@polar-sh/sdk/sdk/products.js";
 import { PricingCard } from "../components/pricing-card";
 
 export const UpgradeView = () => {

@@ -18,7 +18,7 @@ export const AgentsView = () => {
     const [filters, setFilters] = useAgentsFilters();
 
     const trpc = useTRPC();
-    const { data, isLoading, isError } = useSuspenseQuery(trpc.agents.getMany.queryOptions({
+    const { data } = useSuspenseQuery(trpc.agents.getMany.queryOptions({
         ...filters,
     }));
 

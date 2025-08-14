@@ -40,7 +40,8 @@ export const DashboardUserButton = () => {
                         <GeneratedAvatar
                             seed={data.user.name}
                             // Use variant="initials" for initials avatar
-                            variant="botttsNeutral"
+                            // Use variant="botttsNeutral" for bottts avatar
+                            variant="initials"
                             className="size-9 mr-3"
                         />
                     )}
@@ -85,14 +86,15 @@ export const DashboardUserButton = () => {
             {/* add gap-x-2 to create space between avatar and text */}
             <DropdownMenuTrigger className="rounded-lg border border-border/10 p-3 w-full flex items-center justify-between bg-white/5 hover:bg-white/10 overflow-hidden">
                 {data.user.image ? (
-                    <Avatar>
+                    <Avatar
+                        className="size-9 mr-3"
+                    >
                         <AvatarImage src={data.user.image} />
                     </Avatar>
                 ) : (
                     <GeneratedAvatar
                         seed={data.user.name}
-                        // Use variant="initials" for initials avatar
-                        variant="botttsNeutral"
+                        variant="initials"
                         className="size-9 mr-3"
                     />
                 )}
